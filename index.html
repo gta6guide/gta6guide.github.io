@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121210" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GTA VI Tracker" />
+  <title>GTA VI — Platinum Field Guide</title>
+
+  <!-- Fonts: Condensed Editorial Display, Clean Sans, Monospace for Stats/Codes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #121210;
+      --surface: #1A1A17;
+      --surface-2: #22221E;
+      --border: #2D2C28;
+      --border-strong: #424039;
+      --text: #F0EDE4;
+      --text-muted: #9E9B93;
+      --coral: #E85D4A;
+      --coral-dim: rgba(232, 93, 74, 0.14);
+      --teal: #2A9D8F;
+      --teal-dim: rgba(42, 157, 143, 0.16);
+      --amber: #E9C46A;
+      --amber-dim: rgba(233, 196, 106, 0.14);
+      --platinum: #D8DEE9;
+      --gold: #D4AF37;
+      --silver: #A8B0B9;
+      --bronze: #B87333;
+      --nav-h: 64px;
+      --header-h: 94px;
+      --radius: 6px;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Subtle film/paper grain texture for editorial print feel */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: radial-gradient(#F0EDE4 0.7px, transparent 0.7px);
+      background-size: 3px 3px;
+      z-index: 9999;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+    /* Sticky Compact Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(18, 18, 16, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-title span {
+      color: var(--coral);
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 2px 5px;
+      border-radius: 3px;
+      display: none;
+    }
+
+    @media (min-width: 520px) {
+      .brand-tag { display: inline-block; }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      padding: 6px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      min-height: 32px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .lang-btn.active {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      border-color: var(--text-muted);
+      color: var(--text);
+    }
+
+    /* Progress Bar Strip */
+    .progress-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--coral);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s;
+    }
+
+    .progress-fill.complete {
+      background: var(--teal);
+    }
+
+    .progress-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-meta span.muted {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Desktop Top Tabs */
+    .desktop-nav {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+      border-top: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav { display: flex; }
+    }
+
+    .desk-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 14px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .desk-tab.active {
+      color: var(--text);
+      border-bottom-color: var(--coral);
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);
+    }
+
+    @media (min-width: 768px) {
+      .main-wrap {
+        padding-bottom: 48px;
+      }
+    }
+
+    /* View Panels */
+    .view-panel {
+      display: none;
+      animation: fadeSlide 0.2s ease-out;
+    }
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Editorial Dossier Strip */
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 600px) {
+      .dossier-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .dossier-cell {
+      background: var(--surface);
+      padding: 12px 14px;
+    }
+
+    .dossier-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .dossier-value {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .dossier-value.teal { color: var(--teal); }
+    .dossier-value.coral { color: var(--coral); }
+    .dossier-value.amber { color: var(--amber); }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 6px;
+      margin: 22px 0 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 0;
+    }
+
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Notice Banner */
+    .callout {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .callout strong {
+      color: var(--text);
+    }
+
+    .callout.warn {
+      border-left-color: var(--amber);
+    }
+
+    /* Roadmap Stage Cards */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    .stage-card:active {
+      transform: scale(0.995);
+    }
+
+    .stage-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .stage-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--coral);
+      font-weight: 700;
+    }
+
+    .stage-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin: 2px 0 0;
+      line-height: 1.1;
+    }
+
+    .stage-stat {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .stage-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 6px 0 10px;
+    }
+
+    .stage-bar {
+      height: 4px;
+      background: var(--surface-2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .stage-bar-fill {
+      height: 100%;
+      background: var(--coral);
+      transition: width 0.3s ease;
+    }
+
+    .stage-bar-fill.done {
+      background: var(--teal);
+    }
+
+    /* Search & Filter Bar */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 38px 11px 38px;
+      font-size: 14px;
+      min-height: 44px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--coral);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px;
+      display: none;
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .filter-scroll::-webkit-scrollbar { display: none; }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 7px 11px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      cursor: pointer;
+      min-height: 36px;
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Trophy List Rows */
+    .trophy-list {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .trophy-row {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .trophy-row:last-child {
+      border-bottom: none;
+    }
+
+    .trophy-row.checked {
+      background: rgba(42, 157, 143, 0.06);
+    }
+
+    .trophy-row.platinum-row {
+      background: linear-gradient(90deg, rgba(216, 222, 233, 0.08), var(--surface));
+    }
+
+    /* Tactile Checkbox Tap Target (min 48x48) */
+    .check-zone {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .stamp-box {
+      width: 24px;
+      height: 24px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .trophy-row.checked .stamp-box {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--bg);
+      transform: scale(1.06);
+    }
+
+    .trophy-body {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .trophy-body:active {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .trophy-title-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .trophy-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.2;
+      transition: color 0.15s;
+    }
+
+    .trophy-row.checked .trophy-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .trophy-rarity {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .trophy-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .trophy-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 3px;
+      align-items: center;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 5px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+    }
+
+    .badge.tier-platinum { color: var(--platinum); border-color: rgba(216, 222, 233, 0.4); background: rgba(216, 222, 233, 0.08); }
+    .badge.tier-gold { color: var(--gold); border-color: rgba(212, 175, 55, 0.35); background: rgba(212, 175, 55, 0.08); }
+    .badge.tier-silver { color: var(--silver); border-color: rgba(168, 176, 185, 0.35); background: rgba(168, 176, 185, 0.08); }
+    .badge.tier-bronze { color: var(--bronze); border-color: rgba(184, 115, 51, 0.35); background: rgba(184, 115, 51, 0.08); }
+
+    .badge.cat-STORY { color: var(--coral); background: var(--coral-dim); }
+    .badge.cat-SIDE { color: #8AB4F8; background: rgba(138, 180, 248, 0.12); }
+    .badge.cat-COLLECTABLE { color: var(--teal); background: var(--teal-dim); }
+    .badge.cat-GRIND { color: var(--amber); background: var(--amber-dim); }
+    .badge.cat-BUGGY { color: #FF7B72; border-color: rgba(255, 123, 114, 0.4); background: rgba(255, 123, 114, 0.12); }
+    .badge.cat-MISC { color: var(--text-muted); border-color: var(--border); }
+
+    /* 100% Checklist Counters */
+    .counter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .counter-card.done {
+      border-color: rgba(42, 157, 143, 0.45);
+      background: rgba(42, 157, 143, 0.05);
+    }
+
+    .counter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .counter-label {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .counter-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cnt-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cnt-btn:active { background: var(--coral); border-color: var(--coral); color: var(--bg); }
+
+    .cnt-input {
+      width: 66px;
+      height: 36px;
+      text-align: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .cnt-max {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      min-width: 48px;
+      text-align: right;
+    }
+
+    /* Support / Donate Cards */
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .support-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .donate-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .donate-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0;
+    }
+
+    .pix-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    .pix-key-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pix-key-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .pix-key-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      word-break: break-all;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 4px;
+      border: none;
+      background: var(--coral);
+      color: #121210;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary.teal { background: var(--teal); color: #121210; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .paypal-amounts {
+      display: flex;
+      gap: 8px;
+    }
+
+    .amt-chip {
+      flex: 1;
+      text-align: center;
+      padding: 10px 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s;
+    }
+
+    .amt-chip:hover { border-color: var(--coral); }
+
+    /* Sticky Bottom Mobile Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      background: rgba(20, 20, 17, 0.98);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      .bottom-nav { display: none; }
+    }
+
+    .nav-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      padding: 6px 0;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--coral);
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22%;
+      right: 22%;
+      height: 2px;
+      background: var(--coral);
+    }
+
+    /* Slide-Up Bottom Sheet / Drawer Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background: var(--surface);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 12px 12px 0 0;
+      max-height: 86vh;
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 680px) {
+      .sheet {
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        top: 50%;
+        width: 580px;
+        max-height: 82vh;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        transform: translate(-50%, 100vh);
+      }
+      .sheet.open {
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .sheet.open {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 680px) {
+      .sheet.open {
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      background: var(--border-strong);
+      border-radius: 2px;
+      margin: 10px auto 4px;
+    }
+
+    @media (min-width: 680px) {
+      .sheet-handle { display: none; }
+    }
+
+    .sheet-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .sheet-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .sheet-content {
+      padding: 16px 18px;
+      font-size: 14px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .code-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      background: var(--bg);
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .sub-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sub-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .sub-check-item.checked {
+      border-color: rgba(42, 157, 143, 0.4);
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .sub-check-item input {
+      accent-color: var(--teal);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 4px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .toast { bottom: 24px; }
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer-note a {
+      color: var(--text);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-title">GTA <span>VI</span> TRACKER</div>
+          <span class="brand-tag" data-i18n="appTag">LEONIDA FIELD GUIDE</span>
+        </div>
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="pt-BR">PT</button>
+            <button class="lang-btn" data-lang="es">ES</button>
+          </div>
+          <button class="icon-btn" id="openSettingsBtn" title="Backup / Reset" aria-label="Backup / Reset">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-strip">
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgressFill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="overallCount">0/55</span>
+          <span class="muted" id="overallPercent">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button class="desk-tab active" data-tab="roadmap" data-i18n="navRoadmap">Roadmap</button>
+      <button class="desk-tab" data-tab="trophies" data-i18n="navTrophies">Trophies</button>
+      <button class="desk-tab" data-tab="checklist" data-i18n="navChecklist">100% List</button>
+      <button class="desk-tab" data-tab="support" data-i18n="navSupport">Support</button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-wrap">
+
+    <!-- VIEW: ROADMAP -->
+    <section class="view-panel active" id="view-roadmap">
+      <div class="dossier-grid">
+        <div class="dossier-cell">
+          <div class="dossier-label" data-i18n="statDifficulty">Difficulty</div>
+          <div class="dossier-value amber">5 / 10</div>
+        </div>
+        <div class="dossier-cell">
+          <div class="dossier-label" data-i18n="statHours">Est. Time</div>
+          <div class="dossier-value">~225h</div>
+        </div>
+        <div class="dossier-cell">
+          <div class="dossier-label" data-i18n="statMissables">Missables</div>
+          <div class="dossier-value teal">0</div>
+        </div>
+        <div class="dossier-cell">
+          <div class="dossier-label" data-i18n="statTrophies">Trophies</div>
+          <div class="dossier-value coral" id="dossierTrophyCount">0 / 55</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong data-i18n="roadmapNoteTitle">ZERO MISSABLE TROPHIES.</strong>
+        <span data-i18n="roadmapNoteBody">Complete the main story first—it covers over 50% of the 100% checklist and unlocks cheats and full tracking. Tap any stage below to jump directly to its trophies.</span>
+      </div>
+
+      <div id="roadmapStagesContainer"></div>
+
+      <div class="footer-note">
+        <span data-i18n="footerCredit">Progress saved locally in your browser.</span>
+        <a href="#" id="footerSupportLink" data-i18n="footerDonate">Support with PIX</a>
+      </div>
+    </section>
+
+    <!-- VIEW: TROPHIES -->
+    <section class="view-panel" id="view-trophies">
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="trophySearch" class="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Search trophy, mission, gang, safe code..." />
+          <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="filter-scroll" id="filterChips">
+          <button class="chip active" data-filter="all" data-i18n="filterAll">All</button>
+          <button class="chip" data-filter="remaining" data-i18n="filterRemaining">Remaining</button>
+          <button class="chip" data-filter="completed" data-i18n="filterCompleted">Completed</button>
+          <button class="chip" data-filter="STORY" data-i18n="filterStory">Story</button>
+          <button class="chip" data-filter="SIDE" data-i18n="filterSide">Side Quest</button>
+          <button class="chip" data-filter="COLLECTABLE" data-i18n="filterCollectable">Collectable</button>
+          <button class="chip" data-filter="GRIND" data-i18n="filterGrind">Grind</button>
+          <button class="chip" data-filter="BUGGY" data-i18n="filterBuggy">Buggy</button>
+        </div>
+      </div>
+
+      <div id="trophyListContainer"></div>
+    </section>
+
+    <!-- VIEW: 100% CHECKLIST -->
+    <section class="view-panel" id="view-checklist">
+      <div class="callout warn">
+        <strong data-i18n="checklistNoteTitle">100% Completion Progress:</strong>
+        <span data-i18n="checklistNoteBody">Unlocks after finishing "The End of the Road" (Chapter 5). Use the counters below to track your Leonida grind toward "A Long Road".</span>
+      </div>
+
+      <div class="dossier-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="dossier-cell">
+          <div class="dossier-label" data-i18n="checklistTasksDone">Categories Completed</div>
+          <div class="dossier-value teal" id="checklistSummaryDone">0 / 35</div>
+        </div>
+        <div class="dossier-cell">
+          <div class="dossier-label" data-i18n="checklistPct">Checklist Score</div>
+          <div class="dossier-value coral" id="checklistSummaryPct">0%</div>
+        </div>
+      </div>
+
+      <div id="checklistContainer"></div>
+    </section>
+
+    <!-- VIEW: SUPPORT / DONATE -->
+    <section class="view-panel" id="view-support">
+      <div class="section-head" style="margin-top: 4px;">
+        <h2 class="section-title" data-i18n="supportTitle">Support This Tracker</h2>
+        <span class="section-count">PIX</span>
+      </div>
+
+      <p style="color: var(--text-muted); font-size: 14px; margin-top: 0;" data-i18n="supportIntro">
+        This companion app is completely free, open-source, and has zero ads. If it helped you track your 225-hour journey to the Platinum trophy, consider buying a coffee.
+      </p>
+
+      <div class="support-grid">
+        <!-- PIX Card -->
+        <div class="donate-card">
+          <h3 class="donate-title">
+            <span>PIX (BRASIL)</span>
+            <span class="badge cat-COLLECTABLE">INSTANT</span>
+          </h3>
+          <div style="display:flex; justify-content:center; padding: 12px; background:#F0EDE4; border-radius:4px;">
+            <img src="pix-qr.png" width="136" alt="QR code PIX">
+          </div>
+          <div class="pix-box">
+            <div class="pix-key-wrap">
+              <div class="pix-key-label" data-i18n="pixKeyLabel">PIX Key (Email / Random)</div>
+              <div class="pix-key-val" id="pixKeyDisplay"></div>
+            </div>
+          </div>
+          <button class="btn-primary teal" id="copyPixBtn" data-i18n="copyPix">Copy PIX Key</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STICKY MOBILE BOTTOM NAV -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="nav-btn active" data-tab="roadmap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+        <line x1="9" y1="3" x2="9" y2="18"></line>
+        <line x1="15" y1="6" x2="15" y2="21"></line>
+      </svg>
+      <span data-i18n="navRoadmap">Roadmap</span>
+    </button>
+    <button class="nav-btn" data-tab="trophies">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+        <path d="M4 22h16"></path>
+        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+      </svg>
+      <span data-i18n="navTrophies">Trophies</span>
+    </button>
+    <button class="nav-btn" data-tab="checklist">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 11l3 3L22 4"></path>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+      </svg>
+      <span data-i18n="navChecklist">100%</span>
+    </button>
+    <button class="nav-btn" data-tab="support">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+      <span data-i18n="navSupport">Support</span>
+    </button>
+  </nav>
+
+  <!-- DETAIL BOTTOM SHEET / DRAWER -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="detailSheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div>
+        <div class="trophy-tags" id="sheetBadges" style="margin-bottom:6px;"></div>
+        <h3 class="sheet-title" id="sheetTitle"></h3>
+      </div>
+      <button class="icon-btn" id="closeSheetBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-content" id="sheetBody"></div>
+  </div>
+
+  <!-- SETTINGS / BACKUP MODAL -->
+  <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3 class="sheet-title" data-i18n="settingsTitle">Save & Backup</h3>
+      <button class="icon-btn" id="closeSettingsBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-content">
+      <p style="margin:0; color:var(--text-muted); font-size:13.5px;" data-i18n="settingsDesc">
+        Your progress is automatically cached in this browser. Export a JSON backup before clearing cache or switching phones.
+      </p>
+      <button class="btn-secondary" id="exportBtn" data-i18n="exportJson">Export Progress (.JSON)</button>
+      <label class="btn-secondary" style="cursor:pointer;">
+        <span data-i18n="importJson">Import Progress (.JSON)</span>
+        <input type="file" id="importInput" accept="application/json" style="display:none;" />
+      </label>
+      <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:4px;">
+        <button class="btn-secondary" id="resetBtn" style="width:100%; color:#FF7B72; border-color:rgba(255,123,114,0.4);" data-i18n="resetAll">Reset All Progress</button>
+        <div id="resetConfirmBox" style="display:none; margin-top:10px; padding:10px; background:var(--bg); border:1px solid #FF7B72; border-radius:4px;">
+          <p style="margin:0 0 8px; font-size:12.5px;" data-i18n="resetConfirmText">Are you sure? This permanently wipes all checked trophies and 100% counters.</p>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-primary" id="confirmResetBtn" style="flex:1; background:#FF7B72; min-height:38px; font-size:14px;" data-i18n="confirmYes">Yes, Reset</button>
+            <button class="btn-secondary" id="cancelResetBtn" style="flex:1; min-height:38px;" data-i18n="cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+
+    const CONFIG = {
+      PIX_KEY: "a2e90e6b-1d06-4ad4-970a-7df4ea3bb52c"
+    };
+
+    /* =====================================================================
+       I18N DICTIONARY (AUTO-DETECTED VIA navigator.language)
+       ===================================================================== */
+    const I18N = {
+      en: {
+        tierLabels: { platinum: "Platinum", gold: "Gold", silver: "Silver", bronze: "Bronze" },
+        navRoadmap: "Roadmap",
+        navTrophies: "Trophies",
+        navChecklist: "100% List",
+        navSupport: "Support",
+        statDifficulty: "Difficulty",
+        statHours: "Est. Time",
+        statMissables: "Missables",
+        statTrophies: "Trophies",
+        roadmapNoteTitle: "ZERO MISSABLE TROPHIES.",
+        roadmapNoteBody: "Complete the main story first—it covers over 50% of the 100% checklist and unlocks cheats and full tracking. Tap any stage below to jump directly to its trophies.",
+        footerCredit: "Progress saved locally in your browser.",
+        footerDonate: "Support with PIX",
+        searchPlaceholder: "Search trophy, mission, gang, safe code...",
+        filterAll: "All",
+        filterRemaining: "Remaining",
+        filterCompleted: "Completed",
+        filterStory: "Story",
+        filterSide: "Side Quest",
+        filterCollectable: "Collectable",
+        filterGrind: "Grind",
+        filterBuggy: "Buggy",
+        checklistNoteTitle: "100% Completion Progress:",
+        checklistNoteBody: "Unlocks after finishing 'The End of the Road' (Chapter 5). Counters update automatically from completed trophies and can also be adjusted manually.",
+        checklistTasksDone: "Tasks Completed",
+        checklistPct: "Checklist Score",
+        supportTitle: "Support This Tracker",
+        supportIntro: "This companion app is completely free, open-source, and has zero ads. If it helped you track your 225-hour journey to the Platinum trophy, consider buying a coffee via PIX.",
+        pixKeyLabel: "PIX Key (Email / Random)",
+        copyPix: "Copy PIX Key",
+        copied: "Copied to clipboard!",
+        starGithub: "★ GitHub Repository",
+        settingsTitle: "Save & Backup",
+        settingsDesc: "Your progress is automatically cached in this browser. Export a JSON backup before clearing cache or switching phones.",
+        exportJson: "Export Progress (.JSON)",
+        importJson: "Import Progress (.JSON)",
+        resetAll: "Reset All Progress",
+        resetConfirmText: "Are you sure? This permanently wipes all checked trophies and 100% counters.",
+        confirmYes: "Yes, Reset",
+        cancel: "Cancel",
+        markComplete: "Mark Completed",
+        markedComplete: "Completed ✓",
+        markStageComplete: "Mark stage complete",
+        confirmStageComplete: "Mark all trophies in {stage} as completed?",
+        stageAutomatic: "Unlocks automatically",
+        guideTips: "Guide & Strategy",
+        subObjectives: "Sub-Objectives / Locations",
+        noResults: "No trophies match your filter.",
+        savedExport: "Backup exported!",
+        savedImport: "Progress imported!",
+        invalidJson: "Invalid backup file.",
+        resetDone: "All progress cleared.",
+        catStoryTasks: "Story & Tasks (12)",
+        catExplore: "Exploration & Activities (20)",
+        catDiscovery: "Discovery (3)",
+        stageTitles: {
+          1: "Welcome to Leonida! Main Story",
+          2: "Strangers & Freaks",
+          3: "Clean-up & Miscellaneous",
+          4: "Grind Towards 100% Completion",
+          5: "Platinum! Leonida Legend"
+        },
+        stageDescs: {
+          1: "Enjoy Jason & Lucia's story. All 12 story trophies unlock naturally.",
+          2: "Complete character mission strands and 8 of 9 stranger strands.",
+          3: "One-off miscellaneous tasks, robberies, stunts, and properties.",
+          4: "Collectibles, races, drone trials, shooting ranges, and 100% checklist.",
+          5: "Auto-unlocks once all 54 other trophies are checked off."
+        }
+      },
+      "pt-BR": {
+        tierLabels: { platinum: "Platina", gold: "Ouro", silver: "Prata", bronze: "Bronze" },
+        navRoadmap: "Roteiro",
+        navTrophies: "Troféus",
+        navChecklist: "Lista 100%",
+        navSupport: "Apoiar",
+        statDifficulty: "Dificuldade",
+        statHours: "Tempo Est.",
+        statMissables: "Perdíveis",
+        statTrophies: "Troféus",
+        roadmapNoteTitle: "ZERO TROFÉUS PERDÍVEIS.",
+        roadmapNoteBody: "Finalize a história principal primeiro—ela cobre mais de 50% do 100% e libera cheats e o checklist completo. Toque em qualquer estágio abaixo.",
+        footerCredit: "Progresso salvo localmente no navegador.",
+        footerDonate: "Apoiar com PIX",
+        searchPlaceholder: "Buscar troféu, missão, gangue, código...",
+        filterAll: "Todos",
+        filterRemaining: "Pendentes",
+        filterCompleted: "Feitos",
+        filterStory: "História",
+        filterSide: "Secundárias",
+        filterCollectable: "Coletáveis",
+        filterGrind: "Grind",
+        filterBuggy: "Bugado",
+        checklistNoteTitle: "Progresso para 100%:",
+        checklistNoteBody: "Liberado após 'The End of the Road' (Capítulo 5). Os contadores são atualizados automaticamente conforme você marca os troféus e também podem ser ajustados manualmente.",
+        checklistTasksDone: "Tarefas Concluídas",
+        checklistPct: "Pontuação",
+        supportTitle: "Apoie este Tracker",
+        supportIntro: "Este app é totalmente gratuito, sem anúncios e feito para funcionar como segunda tela no celular. Se te ajudou na platina de 225h, considere apoiar via PIX.",
+        pixKeyLabel: "Chave PIX (E-mail / Aleatória)",
+        copyPix: "Copiar Chave PIX",
+        copied: "Chave PIX copiada!",
+        starGithub: "★ Repositório no GitHub",
+        settingsTitle: "Salvar & Backup",
+        settingsDesc: "Seu progresso é salvo automaticamente no navegador. Exporte um backup JSON antes de limpar o cache ou trocar de celular.",
+        exportJson: "Exportar Progresso (.JSON)",
+        importJson: "Importar Progresso (.JSON)",
+        resetAll: "Zerar Todo o Progresso",
+        resetConfirmText: "Tem certeza? Isso apaga todos os troféus marcados e contadores de 100%.",
+        confirmYes: "Sim, Zerar",
+        cancel: "Cancelar",
+        markComplete: "Marcar como Concluído",
+        markedComplete: "Concluído ✓",
+        markStageComplete: "Concluir estágio",
+        confirmStageComplete: "Marcar todos os troféus de {stage} como concluídos?",
+        stageAutomatic: "Desbloqueio automático",
+        guideTips: "Dica & Estratégia",
+        subObjectives: "Sub-Objetivos / Locais",
+        noResults: "Nenhum troféu encontrado.",
+        savedExport: "Backup exportado!",
+        savedImport: "Progresso importado!",
+        invalidJson: "Arquivo inválido.",
+        resetDone: "Progresso zerado.",
+        catStoryTasks: "História & Tarefas (12)",
+        catExplore: "Exploração & Atividades (20)",
+        catDiscovery: "Descobertas (3)",
+        stageTitles: {
+          1: "Bem-vindo a Leonida! História Principal",
+          2: "Estranhos & Doidos",
+          3: "Limpeza & Troféus Diversos",
+          4: "Grind para o 100%",
+          5: "Platina! Lenda de Leonida"
+        },
+        stageDescs: {
+          1: "Aproveite a história de Jason & Lucia. Os 12 troféus vêm naturalmente.",
+          2: "Complete as linhas de missão de personagens e 8 de 9 estranhos.",
+          3: "Tarefas pontuais, assaltos, acrobacias e garagens.",
+          4: "Coletáveis, corridas, drones, estande de tiro e lista de 100%.",
+          5: "Desbloqueia automaticamente ao marcar os outros 54 troféus."
+        }
+      },
+      es: {
+        tierLabels: { platinum: "Platino", gold: "Oro", silver: "Plata", bronze: "Bronce" },
+        navRoadmap: "Ruta",
+        navTrophies: "Trofeos",
+        navChecklist: "Lista 100%",
+        navSupport: "Apoyar",
+        statDifficulty: "Dificultad",
+        statHours: "Tiempo Est.",
+        statMissables: "Perdibles",
+        statTrophies: "Trofeos",
+        roadmapNoteTitle: "CERO TROFEOS PERDIBLES.",
+        roadmapNoteBody: "Completa la historia principal primero—cubre más del 50% del 100% y desbloquea la lista completa. Toca cualquier etapa.",
+        footerCredit: "Progreso guardado localmente en el navegador.",
+        footerDonate: "Apoyar con PIX",
+        searchPlaceholder: "Buscar trofeo, misión, banda, código...",
+        filterAll: "Todos",
+        filterRemaining: "Pendientes",
+        filterCompleted: "Hechos",
+        filterStory: "Historia",
+        filterSide: "Secundarias",
+        filterCollectable: "Coleccionable",
+        filterGrind: "Grind",
+        filterBuggy: "Con bugs",
+        checklistNoteTitle: "Progreso al 100%:",
+        checklistNoteBody: "Se desbloquea tras 'The End of the Road' (Capítulo 5). Los contadores se actualizan automáticamente según tus trofeos completados.",
+        checklistTasksDone: "Tareas Completas",
+        checklistPct: "Puntuación",
+        supportTitle: "Apoya este Tracker",
+        supportIntro: "Esta app es gratuita, sin anuncios y pensada como segunda pantalla en el móvil. Si te ayudó a conseguir el Platino, puedes invitar a un café vía PIX.",
+        pixKeyLabel: "Clave PIX (Brasil)",
+        copyPix: "Copiar Clave PIX",
+        copied: "¡Copiado!",
+        starGithub: "★ Repositorio GitHub",
+        settingsTitle: "Guardar y Copia",
+        settingsDesc: "Tu progreso se guarda automáticamente. Exporta un respaldo JSON antes de borrar caché.",
+        exportJson: "Exportar Progreso (.JSON)",
+        importJson: "Importar Progreso (.JSON)",
+        resetAll: "Reiniciar Todo",
+        resetConfirmText: "¿Seguro? Esto borrará todos tus trofeos y contadores.",
+        confirmYes: "Sí, Reiniciar",
+        cancel: "Cancelar",
+        markComplete: "Marcar Completado",
+        markedComplete: "Completado ✓",
+        markStageComplete: "Completar etapa",
+        confirmStageComplete: "¿Marcar todos los trofeos de {stage} como completados?",
+        stageAutomatic: "Desbloqueo automático",
+        guideTips: "Guía y Estrategia",
+        subObjectives: "Sub-Objetivos / Lugares",
+        noResults: "No se encontraron trofeos.",
+        savedExport: "¡Copia exportada!",
+        savedImport: "¡Progreso importado!",
+        invalidJson: "Archivo inválido.",
+        resetDone: "Progreso reiniciado.",
+        catStoryTasks: "Historia y Tareas (12)",
+        catExplore: "Exploración y Actividades (20)",
+        catDiscovery: "Descubrimientos (3)",
+        stageTitles: {
+          1: "¡Bienvenido a Leonida! Historia",
+          2: "Extraños y Locos",
+          3: "Limpieza y Varios",
+          4: "Grind hacia el 100%",
+          5: "¡Platino! Leyenda de Leonida"
+        },
+        stageDescs: {
+          1: "Disfruta la historia de Jason y Lucia. 12 trofeos automáticos.",
+          2: "Completa misiones de personajes y 8 de 9 líneas de extraños.",
+          3: "Tareas sueltas, robos, acrobacias y propiedades.",
+          4: "Coleccionables, carreras, drones y lista del 100%.",
+          5: "Se desbloquea automáticamente al completar los otros 54 trofeos."
+        }
+      }
+    };
+
+    /* =====================================================================
+       EXACT OFFICIAL PT-BR TROPHY TRANSLATIONS (ALL 55 TROPHIES + TIPS)
+       ===================================================================== */
+    const TROPHIES_PT_BR = {
+      "vice-got-a-price": { name: "Vice City tem seu preço!", desc: "Obtenha todos os outros troféus no modo singleplayer de GTA 6", tier: "platinum", tip: "Marca automaticamente assim que todos os outros 54 troféus estiverem concluídos!" },
+      "just-like-paradise": { name: "Vivendo no Paraíso", desc: "Conclua “Tá nervoso? Vai pescar”", tier: "bronze", tip: "Relacionado à história. Desbloqueia após concluir a 2ª missão principal do Capítulo 1, \"Tá nervoso? Vai pescar\" (Gone Fishing)." },
+      "paradise-lost": { name: "Paraíso perdido", desc: "Conclua o capítulo 1", tier: "bronze", tip: "Relacionado à história. Desbloqueia após concluir a missão final do Capítulo 1, \"Discharge Time\"." },
+      "t-ass-drug-money": { name: "T***, rabeta, droga e grana", desc: "Conclua o capítulo 2", tier: "bronze", tip: "Relacionado à história. Desbloqueia após concluir a missão final do Capítulo 2, \"Checking Out\"." },
+      "vice-city-baby": { name: "Vice City, baby!", desc: "Conclua o capítulo 3", tier: "bronze", tip: "Relacionado à história. Desbloqueia após concluir \"Golpe do cartel\" (The Cartel Heist) e se mudar para o Y Hotel." },
+      "top-of-the-world-ma": { name: "No topo do mundo", desc: "Conclua o capítulo 4", tier: "bronze", tip: "Relacionado à história. Desbloqueia após concluir a missão final do Capítulo 4, \"Starting from Zero\"." },
+      "you-gotta-know": { name: "Tem que saber a hora de sair", desc: "Conclua a última missão", tier: "gold", tip: "Relacionado à história. Desbloqueia após \"The End of the Road\" (Capítulo 5). Também libera o Checklist 100% e os cheats." },
+      "trust": { name: "Confia", desc: "Conclua “Café da manhã pra viagem”", tier: "bronze", tip: "Relacionado à história. Conclua a 8ª missão principal do Capítulo 2, \"Café da manhã pra viagem\" (Breakfast Run)." },
+      "break-the-bank": { name: "Fechando a conta", desc: "Conclua “Golpe do cartel”", tier: "bronze", tip: "Relacionado à história. Conclua a última missão principal do Capítulo 3, \"Golpe do cartel\" (The Cartel Heist)." },
+      "family-matters": { name: "Questões de família", desc: "Conclua “Brincadeira de criança”", tier: "bronze", tip: "Relacionado à história. Conclua a 17ª missão do Capítulo 4, \"Brincadeira de criança\" (Child's Play)." },
+      "dwnfall": { name: "DWNGRADE", desc: "Conclua Atrações principais", tier: "bronze", tip: "Relacionado à história. Conclua a 18ª missão do Capítulo 4, \"Atrações principais\" (Headliners)." },
+      "hi-jacked": { name: "Extraviado", desc: "Conclua “Turbulência no Aeroporto de Vice City”", tier: "bronze", tip: "Relacionado à história. Conclua a 23ª missão do Capítulo 4, \"Turbulência no Aeroporto de Vice City\" (VCIA Takedown)." },
+      "snow-storm": { name: "Empoderado", desc: "Conclua “Operação glória brutal”", tier: "bronze", tip: "Relacionado à história. Conclua a 5ª missão do Capítulo 5, \"Operação glória brutal\" (Operation Savage Glory)." },
+      "a-long-road": { name: "Longa estrada", desc: "Conclua 100% do jogo", tier: "gold", tip: "Use a aba 'Lista 100%' para acompanhar todas as 35 categorias (História & Tarefas, Exploração & Atividades e Descobertas). Alterne entre as atividades para não cansar!" },
+      "cunning-stunts": { name: "Manobras e crânios rachados", desc: "Conclua 250 acrobacias (stunt jumps)", tier: "silver", tip: "Existem 397 acrobacias: 130 Stunt Jumps, 202 Under the Bridge, 40 Knife Flights e 25 Base Jumps. Faça um salvamento manual antes de cada manobra aérea!" },
+      "master-of-none": { name: "Pau pra toda obra", desc: "Tente todos os tipos de atividade uma vez", tier: "bronze", tip: "BUGADO: A Caça às vezes não contabiliza. Felizmente existem 10 tipos de atividade e você só precisa de 9." },
+      "the-shootist": { name: "O atirador", desc: "Conquiste medalha de ouro em todos os estandes de Tiro", tier: "silver", tip: "42 desafios entre Rodgers Ranch e Griffin Shooting Range. Pegue \"Pensamentos positivos\" primeiro para ter mais Foco. No PS5, trocar R1/R2 na Acessibilidade ajuda a dar tiros curtos com SMGs e Fuzis." },
+      "top-fun": { name: "Top Fun", desc: "Vença uma Corrida de Drones da Top Fun em todos os locais", tier: "bronze", tip: "Empurre o analógico ESQUERDO para frente o tempo todo e controle APENAS com o analógico DIREITO em primeira pessoa (touchpad). Bata 1 tempo-alvo em cada um dos 14 locais." },
+      "earn-cash-not-kudos": { name: "Sempre no corre", desc: "Vença 20 corridas diferentes", tier: "bronze", tip: "A IA usa rubber-banding forte. Não lidere nos primeiros 70% da corrida — guarde seu nitro para a reta final." },
+      "baited-my-tackle": { name: "Pega na minha cara", desc: "Derrote o Cal em um desafio de Pesca", tier: "bronze", tip: "Depois de buscar a Lucia na prisão, o Cal manda mensagem para você pescar um peixe-papagaio maior que 0,9 kg (2 lbs). Use o Foco perto de Gambit Bay para achar os pontos quentes." },
+      "stick-fiddler": { name: "Meia-lua e soco", desc: "Conclua um jogo de fliperama", tier: "bronze", tip: "Jogue \"Bang! For Your Buck\" no The Rusty Anchor. Atire nos machos (evite as fêmeas), mire na cabeça e recarregue quando a tela estiver vazia. Você precisa de $250.000 nos estágios 1–2." },
+      "road-to-rehab": { name: "Rumo à reabilitação", desc: "Conclua a última missão da Andy", tier: "bronze", tip: "Exclusivo da Lucia. Libera após \"Mami Knows Best\" e \"Car Service\" no Cap. 3. Termine com \"Puff Puff Pass\"." },
+      "no-boat-accident": { name: "Não foi acidente de barco", desc: "Conclua a última missão de Kenton", tier: "bronze", tip: "Kenton fica temporariamente indisponível após o Cap. 1 e volta no fim do Cap. 2. Encontre os 3 primeiros conjuntos de naufrágios marcados no mapa e termine \"Maritime Dispute\"." },
+      "the-lone-rider": { name: "Estrada solitária", desc: "Conclua a última missão do Billy", tier: "bronze", tip: "Encontre Billy no Thrillbilly Mud Club após \"Coffee Break\" (Cap. 2). Termine com \"Hometown Heroes\"." },
+      "strangers-and-freaks": { name: "Estranhos e doidos", desc: "Conclua 8 missões para pessoas desconhecidas ao longo do estado de Leonida", tier: "silver", tip: "Existem 9 linhas de missão de estranhos no total; você só precisa de 8. A linha do Kyle é relatada como bugada/perdível, então pode pulá-la com segurança." },
+      "supply-and-demand": { name: "Oferta e procura", desc: "Conclua a última missão do Randy", tier: "bronze", tip: "Libera após \"Clonin' Keys, Makin' G's\" (Cap. 3). Entregue os veículos da Wish List do Randy intactos usando o app WAINK para escanear carros de luxo e termine \"Delivery Day\"." },
+      "spin-on-this": { name: "Spin On This!", desc: "Conclua a última missão do Tyrone", tier: "bronze", tip: "Exclusivo do Jason. Libera após \"Here, Kitty Kitty\" (Cap. 3). Destrua 10–15 Kitty Litter Labs (béqueres roxos) e finalize no porão do motel." },
+      "positive-mental-attitude": { name: "Pensamentos positivos", desc: "Medite em todos os locais de meditação em Leonida", tier: "bronze", tip: "Não é perdível! Se você perdeu o ponto do Cap. 1, um ícone \"Aprenda a meditar juntos\" aparece no Cap. 2. Medite nos próximos 8 pontos com JASON e LUCIA (17/18) e depois na Ascent Mountain em Mt. Kalaga." },
+      "fair-game": { name: "Presa fácil", desc: "Cace um animal notável para o Bret", tier: "bronze", tip: "Exclusivo do Jason. Libera após \"Coffee Break\" (Cap. 2). Use o rifle sniper Wortham W-22 ou Killtelligence SM-69, siga o rastro roxo com o Foco, abata o Unique Buck e mande foto para o Bret." },
+      "dont-touch-my-deck": { name: "Não toca no meu baralho", desc: "Complete 3 conjuntos de cartas colecionáveis.", tier: "silver", tip: "3 conjuntos mais rápidos (54 cartas): Backyard Wrestling (12) + Delights Dancers (18) + qualquer conjunto de 24 cartas. Para o 100% você precisa de 15/18 conjuntos (pule três de 36 cartas)." },
+      "you-wainker": { name: "Só no WAiNK", desc: "Use o WAiNK IT em 100 locais", tier: "silver", tip: "Segure o D-Pad para abrir o WAINK e depois segure R1 perto de Landmarks (31), Curiosidades (35), Esculturas (23), Outdoors do Peewees (4) ou No Flusher Tags (10/15)." },
+      "one-last-thing": { name: "Só mais uma coisa", desc: "Conclua 50 desafios", tier: "bronze", tip: "Existem 80 desafios em 8 categorias (50 aqui, 70 para o 100%). Deixe por último; pule os que dependem de sorte como Double Hole In One, Train Landing e Helipad Flyovers." },
+      "hot-together": { name: "Pressão a dois", desc: "Perca um nível de procurado de 4 estrelas com seu parceiro e se livre da Pressão", tier: "bronze", tip: "Chame seu parceiro (segure o D-Pad) após \"Coffee Break\" (Cap. 2). Roube um avião no VCIA ou assalte um cofre de banco para pegar 4 estrelas na hora e fuja sem marcar rota no GPS." },
+      "retail-therapy": { name: "Banho de loja", desc: "Roube 3 lojas consecutivas com seu parceiro sem perder o seu nível de procurado", tier: "bronze", tip: "Escolha 3 Stick-Ups ou Smash 'N' Grabs bem próximos. Você só precisa saquear o caixa ou o cofre de cada loja." },
+      "whip-it-good": { name: "Autos achados", desc: "Descubra 100 veículos", tier: "bronze", tip: "Não precisa dirigir — basta escanear 100 veículos diferentes (barcos, helis, aviões e motos contam) usando o app WAINK. Para o 100% são necessários 200." },
+      "gunslinger": { name: "Pontaria focada", desc: "Mate 5 inimigos em um único uso do Foco de Combate", tier: "bronze", tip: "Salve manualmente antes. Melhor local: Nova Auto Junkyard (operação ilegal M7 em Hamlet) — 5 inimigos ficam sentados em uma mesa logo na entrada. Use Adrenalina para estender o Foco." },
+      "catch-me-if-you-can": { name: "Prenda-me se for capaz", desc: "Faça uma decolagem improvisada no Aeroporto Internacional de Vice City", tier: "bronze", tip: "Vá até um avião comercial conectado a uma ponte de embarque no VCIA, suba as escadas ao lado, invada a cabine, dê ré e decole." },
+      "challenging-tank": { name: "Tanquinho invejável", desc: "Roube um tanque militar na Mile Zero Air Station", tier: "bronze", tip: "Salve antes de entrar na Mile Zero Air Station (a oeste das Keys). Corra direto para a ponta sul, roube um tanque Rhino e elimine os inimigos." },
+      "sneakthief": { name: "Mão leve", desc: "Roube uma joalheria sem detectarem você", tier: "bronze", tip: "Use a Snap Gun (liberada no Cap. 3 em \"Yasmani's Jewelry Jobs\") na porta dos fundos da Richardson Jewelry & Diamonds. Desative o alarme, destrua o DVR, saqueie o cofre e saia sem ser visto." },
+      "maximum-withdrawal": { name: "Sacou, vazou", desc: "Roube 5 caixas-fortes de banco e escape", tier: "silver", tip: "Compre dicas de carro-forte com o Yasmani ($10.000) após \"That's Where the Money Is...\" no Cap. 4. Siga o caminhão até um cofre aberto, leve seu parceiro para mais espaço na bolsa e fuja das 4 estrelas." },
+      "classic-blitz-play": { name: "Jogada ensaiada clássica", desc: "Roube um carro-forte e escape", tier: "bronze", tip: "Exploda as portas traseiras de um carro-forte com uma bomba adesiva e fuja — ou ganhe naturalmente enquanto faz cofres de banco para \"Sacou, vazou\"." },
+      "goodtime-state": { name: "O Estado da Curtição", desc: "Explore toda Leonida", tier: "bronze", tip: "Pegue um avião e sobrevoe as áreas ainda escuras nas bordas do mapa. Ótimo para combinar com acrobacias aéreas." },
+      "pest-control": { name: "Fazendo a limpa", desc: "Roube uma operação ilegal de cada gangue", tier: "bronze", tip: "Saqueie TODOS os itens valiosos principais de 1 operação ilegal de cada uma das 9 gangues (para o 100% você precisa de 39/39 no total)." },
+      "in-the-beginning": { name: "No início…", desc: "Saboreie um coquetel com vista em Ocean Beach", tier: "bronze", tip: "Vá ao Ocean View Rooftop Bar em Ocean Beach, compre um Apple Martini e beba no balcão do bar." },
+      "capital-offense": { name: "Infração capital", desc: "Saia de uma concessionária quebrando tudo como nos velhos tempos", tier: "bronze", tip: "Após liberar o Key Cloner no Cap. 3, roube o Banshee AZUL dentro da concessionária no sul de Vice City e saia atravessando o vidro da frente." },
+      "lets-go-bowling": { name: "Bora pro boliche", desc: "Faça tudo na pista de boliche da Kolt e Associados", tier: "bronze", tip: "Saqueie os 3 itens valiosos principais no Kingpin Bowling (Port Gellhorn): relógio Crowex Octane 'Orca', Gutterball Moreland 850 e o cofre trancado (código 0300 ou bomba adesiva)." },
+      "personal-best": { name: "Recorde pessoal", desc: "Atinja o máximo de força com Jason e Lucia simultaneamente", tier: "bronze", tip: "Leve Jason e Lucia ao nível 4 de Força. Sempre convide seu parceiro para a academia, coma barras de proteína na máquina, faça pesos com coração rosa e durma até o dia seguinte (~12 visitas)." },
+      "actions-speak-louder": { name: "Melhor fazer do que falar", desc: "Realize 500 ações que afetem seu perfil criminal", tier: "bronze", tip: "Faça 500 ações cumulativas de Perfil Criminal (assaltos furtivos, destruir provas, eliminações, fugas). Deixe para o final." },
+      "bad-luck-i-guess": { name: "Azar, eu acho", desc: "Desconhecido (Relacionado a ações do prólogo)", tier: "bronze", tip: "Após \"Credit Check\" (Cap. 3), jogue SOZINHA com a LUCIA (sem Jason) e assalte a loja Payday Loans em Little Cuba. Saqueie as 3 gavetas e fuja estritamente A PÉ." },
+      "truth-is-out-there": { name: "A verdade está lá fora", desc: "Encontre o OVNI no Starlet Motel", tier: "bronze", tip: "Vá sozinho (sem parceiro) para as estradas de terra a noroeste do Starlet Motel em Kelly County após as 2h da manhã. Procure um carro abandonado com luzes piscando, siga a trilha até o OVNI e escolte a mulher de volta." },
+      "ten-pin": { name: "Strike", desc: "Derrube inimigos com chute enquanto anda de moto", tier: "bronze", tip: "Pilote uma moto lenta ou média em Ocean Beach e chute 10 pedestres diferentes em 60 segundos. Não fique apertando o chute sem parar para não esgotar a stamina." },
+      "dime-on-the-dollar": { name: "Lavou, tá novo", desc: "Ganhe US$ 250.000 lavando cédulas marcadas por meio dos seus contatos", tier: "bronze", tip: "Mais fácil após \"VCIA Takedown\" no Cap. 4. Faça cofres de banco ($50k–$100k por assalto) usando as dicas de carro-forte do Yasmani ($10.000)." },
+      "treat-yo-self": { name: "Eu mereço", desc: "Gaste US$ 100.000 em todas as lojas", tier: "bronze", tip: "Imóveis NÃO contam. Gaste em lojas de armas, roupas, tatuagem, barbearia e oficinas. Você pode salvar manualmente, comprar até o troféu pipocar e depois recarregar." },
+      "little-boxes": { name: "Tudo reservado", desc: "Compre todas as propriedades de garagem", tier: "bronze", tip: "Espere o BuckMe Gold para 20% de desconto ($160.000 no total em vez de $200.000). A Store 'n' Bolt libera após \"Dubious Provenance\" (Cap. 3)." },
+      "on-the-spot": { name: "Tá na mão", desc: "Registre 10 veículos no aplicativo Scooter Bros", tier: "bronze", tip: "Faça depois de \"Tudo reservado\" para ter espaço na garagem. Escaneie 10 carros baratos diferentes com o WAINK e registre-os em qualquer Pay 'N' Spray (ou via Moses)." }
+    };
+
+    function getTrophyDisplay(tr) {
+      const dict = I18N[state.lang] || I18N.en;
+      const pt = state.lang === "pt-BR" ? TROPHIES_PT_BR[tr.id] : null;
+      return {
+        name: pt?.name || tr.name,
+        desc: pt?.desc || tr.desc,
+        tip: pt?.tip || tr.tip,
+        tier: pt?.tier || tr.tier,
+        tierLabel: (dict.tierLabels && dict.tierLabels[pt?.tier || tr.tier]) || tr.tier
+      };
+    }
+
+    const STORAGE_KEY = "gta6_trophy_tracker_v1";
+
+    function detectLang() {
+      const nav = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+      if (nav.startsWith("pt")) return "pt-BR";
+      if (nav.startsWith("es")) return "es";
+      return "en";
+    }
+
+    /* =====================================================================
+       TROPHY DATABASE (ALL 55 TROPHIES — 1P, 2G, 6S, 46B)
+       ===================================================================== */
+    const TROPHIES = [
+      // STAGE 1: MAIN STORY (12)
+      { id: "just-like-paradise", stage: 1, name: "Just Like Paradise", desc: "Complete Gone Fishing.", tier: "bronze", rarity: "98.97%", cats: ["STORY"], tip: "Story-related. Unlocks after completing the 2nd main mission in Chapter 1, \"Gone Fishing\"." },
+      { id: "paradise-lost", stage: 1, name: "Paradise Lost", desc: "Complete Chapter 1.", tier: "bronze", rarity: "83.00%", cats: ["STORY"], tip: "Story-related. Unlocks after completing the final mission in Chapter 1, \"Discharge Time\"." },
+      { id: "t-ass-drug-money", stage: 1, name: "T**s Ass Drug Money", desc: "Complete Chapter 2.", tier: "bronze", rarity: "70.65%", cats: ["STORY"], tip: "Story-related. Unlocks after completing the final mission in Chapter 2, \"Checking Out\"." },
+      { id: "vice-city-baby", stage: 1, name: "Vice City, Baby!", desc: "Complete Chapter 3.", tier: "bronze", rarity: "36.66%", cats: ["STORY"], tip: "Story-related. Unlocks after completing \"The Cartel Heist\" and moving into Y Hotel." },
+      { id: "top-of-the-world-ma", stage: 1, name: "Top Of The World, Ma", desc: "Complete Chapter 4.", tier: "bronze", rarity: "22.53%", cats: ["STORY"], tip: "Story-related. Unlocks after completing the final mission in Chapter 4, \"Starting from Zero\"." },
+      { id: "you-gotta-know", stage: 1, name: "You Gotta Know When to Get Off", desc: "Complete the final mission.", tier: "gold", rarity: "20.64%", cats: ["STORY"], tip: "Story-related. Unlocks after \"The End of the Road\" (Chapter 5). Also unlocks the 100% Checklist and cheats." },
+      { id: "trust", stage: 1, name: "Trust", desc: "Complete Breakfast Run.", tier: "bronze", rarity: "78.13%", cats: ["STORY"], tip: "Story-related. Complete the 8th main mission in Chapter 2, \"Breakfast Run\"." },
+      { id: "break-the-bank", stage: 1, name: "Break the Bank", desc: "Complete The Cartel Heist.", tier: "bronze", rarity: "36.80%", cats: ["STORY"], tip: "Story-related. Complete the final main mission in Chapter 3, \"The Cartel Heist\"." },
+      { id: "family-matters", stage: 1, name: "Family Matters", desc: "Complete Child's Play.", tier: "bronze", rarity: "27.03%", cats: ["STORY"], tip: "Story-related. Complete the 17th mission in Chapter 4, \"Child's Play\"." },
+      { id: "dwnfall", stage: 1, name: "DWNFALL", desc: "Complete Headliners.", tier: "bronze", rarity: "24.80%", cats: ["STORY"], tip: "Story-related. Complete the 18th mission in Chapter 4, \"Headliners\"." },
+      { id: "hi-jacked", stage: 1, name: "Hi-Jacked", desc: "Complete VCIA Takedown.", tier: "bronze", rarity: "24.55%", cats: ["STORY"], tip: "Story-related. Complete the 23rd mission in Chapter 4, \"VCIA Takedown\"." },
+      { id: "snow-storm", stage: 1, name: "Snow Storm", desc: "Complete Operation Savage Glory.", tier: "bronze", rarity: "22.04%", cats: ["STORY"], tip: "Story-related. Complete the 5th mission in Chapter 5, \"Operation Savage Glory\"." },
+
+      // STAGE 2: STRANGERS & FREAKS (6)
+      { id: "no-boat-accident", stage: 2, name: "This Was No Boat Accident", desc: "Complete the final mission for Kenton.", tier: "bronze", rarity: "31.67%", cats: ["SIDE"], tip: "Kenton is temporarily unavailable after Ch. 1 and returns late in Ch. 2. Find the first 3 shipwreck sets marked on the map, then finish \"Maritime Dispute\"." },
+      { id: "road-to-rehab", stage: 2, name: "Road to Rehabilitation", desc: "Complete the final mission for Andy.", tier: "bronze", rarity: "36.76%", cats: ["SIDE"], tip: "Lucia exclusive. Unlocks after \"Mami Knows Best\" and \"Car Service\" in Ch. 3. Finish with \"Puff Puff Pass\"." },
+      { id: "the-lone-rider", stage: 2, name: "The Lone Rider", desc: "Complete the final mission for Billy.", tier: "bronze", rarity: "30.98%", cats: ["SIDE"], tip: "Meet Billy at Thrillbilly Mud Club after \"Coffee Break\" (Ch. 2). Finish with \"Hometown Heroes\"." },
+      { id: "strangers-and-freaks", stage: 2, name: "Strangers & Freaks", desc: "Complete 8 mission strands for strangers across the state of Leonida.", tier: "silver", rarity: "10.36%", cats: ["SIDE"], tip: "There are 9 stranger strands total; you only need 8. Kyle's strand is reportedly buggy/missable, so you can safely skip it.", subItems: ["Freddie's Questline", "Kirk's Questline (Skunk Ape)", "Dodo Questline", "Alvan's Questline", "Dr Merle's Questline", "Papa AudaCity", "Pilot Pete's Questline (Jason)", "Kyle's Questline (Buggy)", "Yago's Questline"] },
+      { id: "supply-and-demand", stage: 2, name: "Supply & Demand", desc: "Complete the final mission for Randy.", tier: "bronze", rarity: "17.43%", cats: ["SIDE"], tip: "Unlocks after \"Clonin' Keys, Makin' G's\" (Ch. 3). Deliver Randy's Wish List vehicles in pristine condition using the WAINK app to scan high-end cars, then finish \"Delivery Day\"." },
+      { id: "spin-on-this", stage: 2, name: "Spin On This!", desc: "Complete the final mission for Tyrone.", tier: "bronze", rarity: "25.98%", cats: ["SIDE"], tip: "Jason exclusive. Unlocks after \"Here, Kitty Kitty\" (Ch. 3). Destroy 10–15 Kitty Litter Labs (purple beakers), then finish the motel basement finale." },
+
+      // STAGE 3: CLEAN-UP & MISC (22)
+      { id: "baited-my-tackle", stage: 3, name: "Baited My Tackle", desc: "Beat Cal in a fishing challenge.", tier: "bronze", rarity: "57.38%", cats: ["SIDE"], tip: "After picking up Lucia from prison, Cal texts you to catch a stoplight parrotfish larger than 0.9 kg (2 lbs). Use Focus to spot hotspots near Gambit Bay." },
+      { id: "stick-fiddler", stage: 3, name: "Stick Fiddler", desc: "Complete an arcade game.", tier: "bronze", rarity: "18.95%", cats: ["MISC"], tip: "Play \"Bang! For Your Buck\" at The Rusty Anchor. Shoot bucks (avoid does), aim for headshots, and reload when the screen is empty. Need $250,000 across stages 1–2." },
+      { id: "hot-together", stage: 3, name: "Hot Together", desc: "Lose a 4 star Wanted Level with your partner and escape the heat.", tier: "bronze", rarity: "41.82%", cats: ["MISC"], tip: "Call your partner (hold D-Pad) after \"Coffee Break\" (Ch. 2). Steal a plane at VCIA or rob a bank vault for instant 4 stars, then escape without setting a GPS waypoint." },
+      { id: "retail-therapy", stage: 3, name: "Retail Therapy", desc: "Rob 3 shops back-to-back with your partner without losing your Wanted Level.", tier: "bronze", rarity: "18.24%", cats: ["MISC"], tip: "Pick 3 Stick-Ups or Smash 'N' Grabs close together. You only need to loot the register or safe at each store." },
+      { id: "gunslinger", stage: 3, name: "Gunslinger", desc: "Take down 5 enemies in a single use of Combat Focus.", tier: "bronze", rarity: "13.57%", cats: ["MISC"], tip: "Make a manual save first. Best spot: Nova Auto Junkyard (M7 Illegal Operation in Hamlet) — 5 enemies sit around a table right inside. Use Adrenaline to extend Focus." },
+      { id: "catch-me-if-you-can", stage: 3, name: "Catch Me If You Can", desc: "Make an unscheduled departure at VCIA.", tier: "bronze", rarity: "14.10%", cats: ["MISC"], tip: "Go to a commercial passenger jet connected to a boarding bridge at VCIA, climb the stairs beside it, break into the cabin, reverse out, and fly away." },
+      { id: "challenging-tank", stage: 3, name: "Challenging Tank", desc: "Kinda hot in these Rhinos.", tier: "bronze", rarity: "11.50%", cats: ["MISC"], tip: "Save before entering Mile Zero Air Station (west of the Keys). Sprint straight to the southern end, steal a Rhino tank, and take out enemies." },
+      { id: "sneakthief", stage: 3, name: "Sneakthief", desc: "Rob a jewelry store without being detected.", tier: "bronze", rarity: "23.84%", cats: ["MISC"], tip: "Use the Snap Gun (unlocked in Ch. 3 \"Yasmani's Jewelry Jobs\") on the rear door of Richardson Jewelry & Diamonds. Disable the alarm panel, destroy the DVR, loot the safe, and slip out." },
+      { id: "classic-blitz-play", stage: 3, name: "A Classic Blitz Play", desc: "Rob an Armored Truck and escape.", tier: "bronze", rarity: "16.35%", cats: ["MISC"], tip: "Blow the rear doors off an armored truck with a sticky bomb and escape—or earn it naturally while doing Bank Vaults for Maximum Withdrawal." },
+      { id: "goodtime-state", stage: 3, name: "The Goodtime State", desc: "Explore all of Leonida.", tier: "bronze", rarity: "9.67%", cats: ["MISC"], tip: "Grab a plane and fly over the remaining blacked-out outskirts of the map. Pairs well with air stunts." },
+      { id: "in-the-beginning", stage: 3, name: "In The Beginning...", desc: "Enjoy a cocktail with a view on Ocean Beach.", tier: "bronze", rarity: "16.17%", cats: ["MISC"], tip: "Go to the Ocean View Rooftop Bar on Ocean Beach, buy an Apple Martini, and drink it while standing at the bar." },
+      { id: "capital-offense", stage: 3, name: "Capital Offense", desc: "Smash your way out of a vehicle showroom in classic style.", tier: "bronze", rarity: "26.37%", cats: ["MISC"], tip: "After unlocking the Key Cloner in Ch. 3, steal the specific BLUE Banshee inside the southern Vice City showroom and drive it straight through the front glass." },
+      { id: "lets-go-bowling", stage: 3, name: "Let's Go Bowling", desc: "Follow-through at the Kolt & Associates' bowling alley.", tier: "bronze", rarity: "53.57%", cats: ["MISC"], code: "0300", tip: "Loot all 3 key valuables at Kingpin Bowling (Port Gellhorn): Crowex Octane 'Orca' Watch, Gutterball Moreland 850, and the Locked Safe (code 0300 or sticky bomb)." },
+      { id: "personal-best", stage: 3, name: "Personal Best", desc: "A partnership with mass appeal.", tier: "bronze", rarity: "32.87%", cats: ["MISC"], tip: "Get both Jason and Lucia to Strength level 4. Always invite your partner to the gym, eat protein bars from the vending machine, do pink-heart weights, then sleep until the next day (~12 visits)." },
+      { id: "truth-is-out-there", stage: 3, name: "The Truth Is Out There", desc: "What the hell just happened?", tier: "bronze", rarity: "38.51%", cats: ["SIDE"], tip: "Go alone (no partner) to the dirt roads NW of Starlet Motel in Kelly County after 2 AM. Look for an abandoned car with flashing lights, follow the trail to the UFO, and escort the woman back." },
+      { id: "bad-luck-i-guess", stage: 3, name: "Bad Luck, I Guess", desc: "Second time's the charm.", tier: "bronze", rarity: "15.43%", cats: ["MISC"], tip: "After \"Credit Check\" (Ch. 3), play as LUCIA SOLO (no Jason) and rob the Payday Loans store in Little Cuba. Loot all 3 drawers and escape strictly ON FOOT." },
+      { id: "little-boxes", stage: 3, name: "Little Boxes", desc: "Purchase all garage properties.", tier: "bronze", rarity: "29.92%", cats: ["MISC"], tip: "Wait for BuckMe Gold for a 20% discount ($160,000 total instead of $200,000). Store 'n' Bolt unlocks after \"Dubious Provenance\" (Ch. 3).", table: { headers: ["Garage", "Standard", "BuckMe Gold"], rows: [["Mitchel Auto Center", "$5,000", "$4,000"], ["Persistence Road", "$9,500", "$7,600"], ["7th Avenue Garage", "$15,000", "$12,000"], ["Store 'n' Bolt*", "$21,000", "$16,800"], ["Wyatt Motors", "$27,000", "$21,600"], ["Vela Rota Drive", "$30,000", "$24,000"], ["Bonita Court", "$42,500", "$34,000"], ["Atlantic Court", "$50,000", "$40,000"]] } },
+      { id: "ten-pin", stage: 3, name: "Ten Pin", desc: "Bowl 'em over with a melee drive-by.", tier: "bronze", rarity: "12.81%", cats: ["MISC"], tip: "Ride a slow-to-medium bike down Ocean Beach and kick 10 different pedestrians within 60 seconds. Don't spam kicks or you'll drain stamina." },
+      { id: "on-the-spot", stage: 3, name: "On the Spot", desc: "Register 10 vehicles to the Scooter Bros app.", tier: "bronze", rarity: "25.44%", cats: ["MISC"], tip: "Do this after Little Boxes so you have garage space. Scan 10 different cheap cars with WAINK and register them at any Pay 'N' Spray (or via Moses)." },
+      { id: "fair-game", stage: 3, name: "Fair Game", desc: "Hunt a unique animal for Bret.", tier: "bronze", rarity: "12.28%", cats: ["SIDE"], tip: "Jason exclusive. Unlocks after \"Coffee Break\" (Ch. 2). Use the Wortham W-22 or Killtelligence SM-69 sniper rifle, track the purple trail with Focus, kill the Unique Buck, and text Bret a photo." },
+      { id: "treat-yo-self", stage: 3, name: "Treat Yo Self", desc: "Spend $100,000 across all shops.", tier: "bronze", rarity: "49.11%", cats: ["MISC"], tip: "Real estate does NOT count. Spend across weapon, clothing, tattoo, barber, and mod shops. You can make a manual save, buy gear until it pops, then reload." },
+      { id: "actions-speak-louder", stage: 3, name: "Actions Speak Louder", desc: "Choices made (for better or worse).", tier: "bronze", rarity: "11.90%", cats: ["MISC"], tip: "Perform 500 cumulative Criminal Profile actions (stealth robberies, destroying evidence, kills/incapacitations, escapes). Leave until the very end." },
+
+      // STAGE 4: GRIND TOWARDS 100% (14)
+      { id: "a-long-road", stage: 4, name: "A Long Road", desc: "Attain 100% Completion.", tier: "gold", rarity: "2.30%", cats: ["COLLECTABLE", "GRIND"], tip: "Use the '100% List' tab to track all 35 categories (Story & Tasks, Exploration & Activities, Discovery). Mix up activities so you don't burn out!" },
+      { id: "master-of-none", stage: 4, name: "Master of None", desc: "Try each type of activity once.", tier: "bronze", rarity: "9.62%", cats: ["COLLECTABLE", "BUGGY"], tip: "BUGGY: Hunting sometimes fails to count. Thankfully there are 10 activity types and you only need 9.", subItems: ["Fishing", "Hunting (potentially buggy)", "Golf (9-hole suffices)", "Basketball (1 hoop)", "Pool (vs opponent)", "Races (win 1 race)", "Drone Time Trials", "Shooting Ranges", "Video Games (Bang! For Your Buck)", "Base Jumping"] },
+      { id: "top-fun", stage: 4, name: "Top Fun", desc: "Win a Top Fun Drone Race at every location.", tier: "bronze", rarity: "7.02%", cats: ["COLLECTABLE", "GRIND"], tip: "Push the LEFT stick forward permanently and steer ONLY with the RIGHT stick in first-person view (touchpad). Beat 1 par time at each of the 14 locations.", subItems: ["Vice Beach — Leaf Links", "Downtown — Art Museum", "Dalton Island — Avarice", "Waning Sands — Hot Skidz", "Balsero — Navitrak", "Ambrosia — O'Malley Marina", "Millport — Millport", "Buckskin Swamp — Kowaachobee", "Hamlet — Deep Roots", "Watson Bay — RC Raceway", "Capri — Train Station", "Port Gellhorn — Manifest Canyon", "Moreau Sawmill — Mining Pit", "Draper Island — Terminal"] },
+      { id: "positive-mental-attitude", stage: 4, name: "Positive Mental Attitude", desc: "Meditate at every spot across Leonida.", tier: "bronze", rarity: "11.83%", cats: ["COLLECTABLE"], tip: "Not missable! If you missed the Ch. 1 spot, a \"Learn to meditate together\" icon spawns in Ch. 2. Meditate at the next 8 spots with BOTH Jason & Lucia (17/18), then Ascent Mountain on Mt. Kalaga." },
+      { id: "dont-touch-my-deck", stage: 4, name: "Don't Touch My Deck", desc: "Complete 3 Collectible Card sets.", tier: "silver", rarity: "4.90%", cats: ["COLLECTABLE"], tip: "Fastest 3 sets (54 cards total): Backyard Wrestling (12) + Delights Dancers (18) + any 24-card set. For 100% you need 15/18 sets (skip three 36-card sets)." },
+      { id: "one-last-thing", stage: 4, name: "One Last Thing", desc: "Complete 50 Challenges.", tier: "bronze", rarity: "3.23%", cats: ["COLLECTABLE"], tip: "80 challenges exist across 8 categories (need 50 here, 70 for 100%). Leave until last; skip RNG-heavy ones like Double Hole In One, Train Landing, and Helipad Flyovers." },
+      { id: "maximum-withdrawal", stage: 4, name: "Maximum Withdrawal", desc: "Rob 5 Bank Vaults and escape.", tier: "silver", rarity: "10.57%", cats: ["COLLECTABLE"], tip: "Buy Armored Truck tips from Yasmani ($10,000) after Ch. 4's \"That's Where the Money Is...\". Follow the truck to an open vault, bring your partner for extra bag space, and escape 4 stars." },
+      { id: "cunning-stunts", stage: 4, name: "Cunning Stunts", desc: "Complete 250 Stunts.", tier: "silver", rarity: "3.18%", cats: ["COLLECTABLE", "GRIND"], tip: "397 stunts exist: 130 Stunt Jumps, 202 Under the Bridge, 40 Knife Flights, 25 Base Jumps. Make a manual save before every air stunt!" },
+      { id: "the-shootist", stage: 4, name: "The Shootist", desc: "Earn a gold medal in all Shooting Range challenges.", tier: "silver", rarity: "10.48%", cats: ["COLLECTABLE", "GRIND"], tip: "42 challenges across Rodgers Ranch & Griffin Shooting Range. Get Positive Mental Attitude first for extra Focus. On PS5, swap R1/R2 in Accessibility to tap-fire SMGs & Assault Rifles." },
+      { id: "earn-cash-not-kudos", stage: 4, name: "Earn Cash, Not Kudos", desc: "Win 20 different races.", tier: "bronze", rarity: "10.93%", cats: ["COLLECTABLE"], tip: "AI rubber-bands hard. Don't lead for the first 70% of the race — save your nitrous for the final stretch." },
+      { id: "you-wainker", stage: 4, name: "You WAINKer!", desc: "WAINK It at 100 locations.", tier: "silver", rarity: "4.81%", cats: ["COLLECTABLE", "GRIND"], tip: "Hold D-Pad to open WAINK, then hold R1 near Landmarks (31), Curiosities (35), Sculptures (23), Peewees Billboards (4), or No Flusher Tags (10/15)." },
+      { id: "whip-it-good", stage: 4, name: "Whip It Good", desc: "Discover 100 vehicles.", tier: "bronze", rarity: "70.38%", cats: ["COLLECTABLE"], tip: "You don't need to drive them — just scan 100 different vehicles (boats, helis, planes, bikes count too) using the WAINK app. Need 200 for 100%." },
+      { id: "pest-control", stage: 4, name: "Pest Control", desc: "Rob an Illegal Operation belonging to each gang.", tier: "bronze", rarity: "19.71%", cats: ["MISC"], tip: "Loot ALL key valuables from 1 illegal operation belonging to each of the 9 gangs (need 39/39 total for 100%).", subItems: ["Kingfishers (3)", "Kolt & Associates (5)", "M7 (2)", "La Polilla Negra (2)", "Final Chapter (4)", "San4San (5)", "PTT Youngin$ (3)", "The Guardia Brothers (3)", "Criminals (13)"] },
+      { id: "dime-on-the-dollar", stage: 4, name: "Dime on the Dollar", desc: "Earn $250,000 laundering Marked Bills through your contacts.", tier: "bronze", rarity: "27.63%", cats: ["COLLECTABLE"], tip: "Easiest after Ch. 4 VCIA Takedown. Hit Bank Vaults ($50k–$100k per run) using Yasmani's $10,000 armored truck tips." },
+
+      // STAGE 5: PLATINUM (1)
+      { id: "vice-got-a-price", stage: 5, name: "Vice Got a Price!", desc: "Congratulations! You're a Leonida Legend.", tier: "platinum", rarity: "2.25%", cats: ["PLATINUM"], tip: "Automatically checks off once all 54 other trophies are marked completed!" }
+    ];
+
+    /* =====================================================================
+       100% COMPLETION CHECKLIST (35 TASKS ACROSS 3 CATEGORIES)
+       ===================================================================== */
+    const CHECKLIST_GROUPS = [
+      {
+        key: "catStoryTasks",
+        items: [
+          { id: "c-story", label: "Story Completion", max: 100, unit: "%" },
+          { id: "c-optional", label: "Optional Tasks Completed", max: 100 },
+          { id: "c-gang-ops", label: "Gang Operations Cleared", sub: "39 required (40 w/ Ultimate Ed.)", max: 39 },
+          { id: "c-banks", label: "Bank Jobs Fully Completed", sub: "14 regular + 8 big banks", max: 22 },
+          { id: "c-payday", label: "Payday Loans", max: 7 },
+          { id: "c-smash", label: "Smash 'N' Grabs", sub: "34 of 35 required", max: 34 },
+          { id: "c-stickups", label: "Stick Ups", sub: "50 of 91 required", max: 50 },
+          { id: "c-narcotics", label: "Narcotics Fenced ($k)", sub: "$100,000 target (enter in $k)", max: 100, unit: "k" },
+          { id: "c-jewelry", label: "Jewelry Fenced ($k)", sub: "$100,000 target (enter in $k)", max: 100, unit: "k" },
+          { id: "c-marked", label: "Marked Bills Fenced ($k)", sub: "$250,000 target (enter in $k)", max: 250, unit: "k" },
+          { id: "c-vaults", label: "Vaults Hit", max: 8 },
+          { id: "c-veh-fenced", label: "Vehicles Fenced ($k)", sub: "$200,000 target (enter in $k)", max: 200, unit: "k" }
+        ]
+      },
+      {
+        key: "catExplore",
+        items: [
+          { id: "c-kenton", label: "Kenton Sets Completed", sub: "5 of 7 required", max: 5 },
+          { id: "c-cards", label: "Collectible Card Sets", sub: "15 of 18 sets required", max: 15 },
+          { id: "c-waink", label: "WAINK Locations Scanned", sub: "100 of 108 required", max: 100 },
+          { id: "c-underwater", label: "Underwater Discoveries", max: 33 },
+          { id: "c-mags", label: "Magazines, Books & Comics", sub: "30 of 34 required", max: 30 },
+          { id: "c-meditate", label: "Meditation Spots Completed", sub: "15 of 18 required", max: 15 },
+          { id: "c-flamingos", label: "Cocaine Flamingos Destroyed", sub: "100 of 125 required", max: 100 },
+          { id: "c-playlists", label: "Unique Playlists Completed", max: 2 },
+          { id: "c-styles", label: "Discovered Styles", sub: "70 of 79 required", max: 70 },
+          { id: "c-races", label: "Unique Races Won (Gold)", sub: "30 of 40 required", max: 30 },
+          { id: "c-race-chal", label: "Race Challenge Gold Medals", sub: "10 of 13 required", max: 10 },
+          { id: "c-shooting", label: "Shooting Range Gold Medals", max: 42 },
+          { id: "c-videogames", label: "Video Games Played", max: 4 },
+          { id: "c-pool", label: "Pool Opponents Defeated", sub: "5 of 7 required", max: 5 },
+          { id: "c-minigolf", label: "Mini Golf Locations Played", sub: "2 of 3 required", max: 2 },
+          { id: "c-bball", label: "Basketball Hoops", sub: "90 of 100 required", max: 90 },
+          { id: "c-drone", label: "Drone Trials Completed", max: 42 },
+          { id: "c-stunts", label: "Stunts Completed", sub: "300 of 397 required", max: 300 },
+          { id: "c-challenges", label: "Challenges Completed", sub: "70 of 80 required", max: 70 },
+          { id: "c-bret", label: "Bret Target Decks", max: 15 }
+        ]
+      },
+      {
+        key: "catDiscovery",
+        items: [
+          { id: "c-vehicles", label: "Base Model Vehicles", sub: "200 of 557 required", max: 200 },
+          { id: "c-weapons", label: "Standard Issue Weapons", sub: "50 of 66 required", max: 50 },
+          { id: "c-animals", label: "Animals Studied", sub: "100 of 255 required", max: 100 }
+        ]
+      }
+    ];
+
+    const defaultState = {
+      lang: detectLang(),
+      checked: {},      // { trophyId: true }
+      subChecked: {},   // { "trophyId:index": true }
+      counters: {},     // { checklistId: number }
+      filter: "all",
+      activeTab: "roadmap"
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          checked: parsed.checked || {},
+          subChecked: parsed.subChecked || {},
+          counters: parsed.counters || {}
+        };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* storage quota fallback */ }
+    }
+
+    function t(key) {
+      const dict = I18N[state.lang] || I18N.en;
+      return dict[key] || I18N.en[key] || key;
+    }
+
+    /* =====================================================================
+       UTILITIES
+       ===================================================================== */
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function syncPlatinum() {
+      const others = TROPHIES.filter(tr => tr.id !== "vice-got-a-price");
+      const allDone = others.every(tr => state.checked[tr.id]);
+      if (allDone) {
+        state.checked["vice-got-a-price"] = true;
+      } else {
+        delete state.checked["vice-got-a-price"];
+      }
+    }
+
+    function syncChecklistFromTrophies() {
+      // Story completion % from the 12 Stage 1 trophies
+      const storyTrophies = TROPHIES.filter(tr => tr.stage === 1);
+      const storyDone = storyTrophies.filter(tr => state.checked[tr.id]).length;
+      const storyPct = Math.round((storyDone / storyTrophies.length) * 100);
+      state.counters["c-story"] = Math.max(Number(state.counters["c-story"] || 0), storyPct);
+
+      // Guaranteed minimums from completed trophies (never lowers manual higher values)
+      const autoMap = {
+        "you-gotta-know":           { id: "c-story", val: 100 },
+        "cunning-stunts":           { id: "c-stunts", val: 250 },
+        "the-shootist":             { id: "c-shooting", val: 42 },
+        "top-fun":                  { id: "c-drone", val: 42 },
+        "earn-cash-not-kudos":      { id: "c-races", val: 20 },
+        "positive-mental-attitude": { id: "c-meditate", val: 15 },
+        "dont-touch-my-deck":       { id: "c-cards", val: 3 },
+        "you-wainker":              { id: "c-waink", val: 100 },
+        "one-last-thing":           { id: "c-challenges", val: 50 },
+        "whip-it-good":             { id: "c-vehicles", val: 100 },
+        "maximum-withdrawal":       { id: "c-vaults", val: 5 },
+        "dime-on-the-dollar":       { id: "c-marked", val: 250 },
+        "pest-control":             { id: "c-gang-ops", val: 9 },
+        "fair-game":                { id: "c-bret", val: 1 },
+        "stick-fiddler":            { id: "c-videogames", val: 1 }
+      };
+
+      Object.entries(autoMap).forEach(([trophyId, target]) => {
+        if (state.checked[trophyId]) {
+          const current = Number(state.counters[target.id] || 0);
+          if (current < target.val) state.counters[target.id] = target.val;
+        }
+      });
+    }
+
+    function getCounts() {
+      const total = TROPHIES.length;
+      const done = TROPHIES.filter(tr => state.checked[tr.id]).length;
+      return { done, total, pct: Math.round((done / total) * 100) };
+    }
+
+    /* =====================================================================
+       RENDERING
+       ===================================================================== */
+    function applyLanguage() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === state.lang);
+      });
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        el.textContent = t(key);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      renderRoadmap();
+      renderTrophies();
+      renderChecklist();
+    }
+
+    function updateHeaderStats() {
+      const { done, total, pct } = getCounts();
+      const fill = document.getElementById("overallProgressFill");
+      if (fill) {
+        fill.style.width = `${pct}%`;
+        fill.classList.toggle("complete", done === total);
+      }
+      const overallCount = document.getElementById("overallCount");
+      if (overallCount) overallCount.textContent = `${done}/${total}`;
+      const overallPercent = document.getElementById("overallPercent");
+      if (overallPercent) overallPercent.textContent = `${pct}%`;
+      const dossier = document.getElementById("dossierTrophyCount");
+      if (dossier) dossier.textContent = `${done} / ${total}`;
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById("roadmapStagesContainer");
+      if (!container) return;
+      const dict = I18N[state.lang] || I18N.en;
+      const stages = [1, 2, 3, 4, 5];
+
+      container.innerHTML = stages.map(num => {
+        const list = TROPHIES.filter(tr => tr.stage === num);
+        const done = list.filter(tr => state.checked[tr.id]).length;
+        const manualTrophies = list.filter(tr => tr.id !== "vice-got-a-price");
+        const isComplete = done === list.length;
+        const pct = Math.round((done / list.length) * 100);
+        return `
+          <div class="stage-card" data-jump-stage="${num}">
+            <div class="stage-top">
+              <div>
+                <div class="stage-num">STAGE ${num}</div>
+                <h3 class="stage-title">${dict.stageTitles[num]}</h3>
+              </div>
+              <div class="stage-stat">${done} / ${list.length}</div>
+            </div>
+            <p class="stage-desc">${dict.stageDescs[num]}</p>
+            <div class="stage-bar">
+              <div class="stage-bar-fill ${isComplete ? 'done' : ''}" style="width:${pct}%"></div>
+            </div>
+            <button type="button" class="btn-secondary stage-complete-btn" data-complete-stage="${num}"
+              ${isComplete || !manualTrophies.length ? "disabled" : ""}>
+              ${isComplete ? t("markedComplete") : manualTrophies.length ? t("markStageComplete") : t("stageAutomatic")}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-complete-stage]").forEach(btn => {
+        btn.addEventListener("click", event => {
+          event.stopPropagation();
+          const stage = Number(btn.dataset.completeStage);
+          if (!window.confirm(t("confirmStageComplete").replace("{stage}", dict.stageTitles[stage]))) return;
+          TROPHIES.filter(tr => tr.stage === stage && tr.id !== "vice-got-a-price")
+            .forEach(tr => { state.checked[tr.id] = true; });
+          syncPlatinum();
+          syncChecklistFromTrophies();
+          saveState();
+          updateHeaderStats();
+          renderRoadmap();
+          renderTrophies();
+          renderChecklist();
+        });
+      });
+
+      container.querySelectorAll(".stage-card").forEach(card => {
+        card.addEventListener("click", () => {
+          state.filter = "all";
+          switchTab("trophies");
+          const s = card.dataset.jumpStage;
+          const target = document.getElementById(`stage-heading-${s}`);
+          if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+        });
+      });
+    }
+
+    function renderTrophies() {
+      const container = document.getElementById("trophyListContainer");
+      const query = (document.getElementById("trophySearch").value || "").trim().toLowerCase();
+      const filter = state.filter;
+      const dict = I18N[state.lang] || I18N.en;
+
+      const filtered = TROPHIES.filter(tr => {
+        const isDone = !!state.checked[tr.id];
+        if (filter === "remaining" && isDone) return false;
+        if (filter === "completed" && !isDone) return false;
+        if (["STORY", "SIDE", "COLLECTABLE", "GRIND", "BUGGY"].includes(filter) && !tr.cats.includes(filter)) return false;
+
+        if (query) {
+          const disp = getTrophyDisplay(tr);
+          const pt = TROPHIES_PT_BR[tr.id] || {};
+          const hay = [
+            tr.name, tr.desc, tr.tip || "", tr.code || "",
+            disp.name, disp.desc, pt.name || "", pt.desc || "",
+            (tr.subItems || []).join(" ")
+          ].join(" ").toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">${t("noResults")}</div>`;
+        return;
+      }
+
+      // Group by stage
+      let html = "";
+      [1, 2, 3, 4, 5].forEach(stageNum => {
+        const group = filtered.filter(tr => tr.stage === stageNum);
+        if (!group.length) return;
+        const doneInStage = group.filter(tr => state.checked[tr.id]).length;
+        html += `
+          <div class="section-head" id="stage-heading-${stageNum}">
+            <h2 class="section-title">S${stageNum} — ${dict.stageTitles[stageNum]}</h2>
+            <span class="section-count">${doneInStage}/${group.length}</span>
+          </div>
+          <div class="trophy-list">
+            ${group.map(tr => {
+              const checked = !!state.checked[tr.id];
+              const disp = getTrophyDisplay(tr);
+              const badges = `
+                <span class="badge tier-${disp.tier}">${disp.tierLabel}</span>
+                ${tr.cats.filter(c => c !== "PLATINUM").map(c => `<span class="badge cat-${c}">${c === 'SIDE' ? 'SIDE QUEST' : c}</span>`).join("")}
+              `;
+              return `
+                <div class="trophy-row ${checked ? 'checked' : ''} ${disp.tier === 'platinum' ? 'platinum-row' : ''}" data-id="${tr.id}">
+                  <button class="check-zone" data-toggle="${tr.id}" aria-label="Toggle ${disp.name}">
+                    <span class="stamp-box">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="trophy-body" data-open="${tr.id}">
+                    <div class="trophy-title-line">
+                      <span class="trophy-name">${disp.name}</span>
+                      <span class="trophy-rarity">${tr.rarity}</span>
+                    </div>
+                    <div class="trophy-desc">${disp.desc}</div>
+                    <div class="trophy-tags">
+                      ${badges}
+                      ${tr.code ? `<span class="code-pill">CODE: ${tr.code}</span>` : ""}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      container.querySelectorAll("[data-toggle]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.toggle;
+          if (id === "vice-got-a-price") return; // auto-unlocks
+          if (state.checked[id]) delete state.checked[id];
+          else state.checked[id] = true;
+          syncPlatinum();
+          saveState();
+          updateHeaderStats();
+          renderRoadmap();
+          renderTrophies();
+        });
+      });
+
+      container.querySelectorAll("[data-open]").forEach(el => {
+        el.addEventListener("click", () => openTrophyDetail(el.dataset.open));
+      });
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklistContainer");
+      let totalTasks = 0;
+      let completedTasks = 0;
+
+      const html = CHECKLIST_GROUPS.map(group => {
+        const itemsHtml = group.items.map(item => {
+          totalTasks++;
+          const val = Math.min(item.max, Math.max(0, Number(state.counters[item.id] || 0)));
+          const isDone = val >= item.max;
+          if (isDone) completedTasks++;
+          return `
+            <div class="counter-card ${isDone ? 'done' : ''}">
+              <div class="counter-top">
+                <div style="min-width:0;">
+                  <div class="counter-label">${item.label}</div>
+                  ${item.sub ? `<div class="counter-sub">${item.sub}</div>` : ""}
+                </div>
+                <div class="counter-controls">
+                  <button class="cnt-btn" data-cid="${item.id}" data-delta="-1">−</button>
+                  <input type="number" class="cnt-input" data-cinput="${item.id}" min="0" max="${item.max}" value="${val}" />
+                  <button class="cnt-btn" data-cid="${item.id}" data-delta="1">+</button>
+                  <span class="cnt-max">/ ${item.max}${item.unit || ""}</span>
+                </div>
+              </div>
+              <div class="stage-bar">
+                <div class="stage-bar-fill ${isDone ? 'done' : ''}" style="width:${Math.round((val / item.max) * 100)}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="section-head">
+            <h2 class="section-title">${t(group.key)}</h2>
+          </div>
+          ${itemsHtml}
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-complete-stage]").forEach(btn => {
+        btn.addEventListener("click", event => {
+          event.stopPropagation();
+          const stage = Number(btn.dataset.completeStage);
+          if (!window.confirm(t("confirmStageComplete").replace("{stage}", dict.stageTitles[stage]))) return;
+          TROPHIES.filter(tr => tr.stage === stage && tr.id !== "vice-got-a-price")
+            .forEach(tr => { state.checked[tr.id] = true; });
+          syncPlatinum();
+          syncChecklistFromTrophies();
+          saveState();
+          updateHeaderStats();
+          renderRoadmap();
+          renderTrophies();
+          renderChecklist();
+        });
+      });
+      container.querySelectorAll("[data-toggle]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.toggle;
+          if (id === "vice-got-a-price") return; // auto-unlocks
+          if (state.checked[id]) delete state.checked[id];
+          else state.checked[id] = true;
+          syncPlatinum();
+          syncChecklistFromTrophies();
+          saveState();
+          updateHeaderStats();
+          renderRoadmap();
+          renderTrophies();
+          renderChecklist();
+        });
+      });
+    }
+
+    function findChecklistItem(id) {
+      for (const g of CHECKLIST_GROUPS) {
+        const found = g.items.find(i => i.id === id);
+        if (found) return found;
+      }
+      return { max: 100 };
+    }
+
+    /* =====================================================================
+       DETAIL DRAWER & SETTINGS SHEET
+       ===================================================================== */
+    const backdrop = document.getElementById("sheetBackdrop");
+    const detailSheet = document.getElementById("detailSheet");
+    const settingsSheet = document.getElementById("settingsSheet");
+
+    function closeAllSheets() {
+      backdrop.classList.remove("open");
+      detailSheet.classList.remove("open");
+      settingsSheet.classList.remove("open");
+    }
+
+    function openTrophyDetail(id) {
+      const tr = TROPHIES.find(x => x.id === id);
+      if (!tr) return;
+      const checked = !!state.checked[tr.id];
+      const disp = getTrophyDisplay(tr);
+
+      document.getElementById("sheetBadges").innerHTML = `
+        <span class="badge tier-${disp.tier}">${disp.tierLabel}</span>
+        <span class="badge cat-MISC">${tr.rarity}</span>
+        ${tr.cats.filter(c => c !== "PLATINUM").map(c => `<span class="badge cat-${c}">${c === 'SIDE' ? 'SIDE QUEST' : c}</span>`).join("")}
+      `;
+      document.getElementById("sheetTitle").textContent = disp.name;
+
+      let bodyHtml = `
+        <p style="margin:0; font-size:14.5px;">${disp.desc}</p>
+        <div class="callout ${tr.cats.includes('BUGGY') ? 'warn' : ''}" style="margin:0;">
+          <strong>${t("guideTips")}:</strong> ${disp.tip}
+          ${tr.code ? `<div style="margin-top:6px;"><span class="code-pill">SAFE CODE: ${tr.code}</span></div>` : ""}
+        </div>
+      `;
+
+      if (tr.table) {
+        bodyHtml += `
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr>${tr.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+              <tbody>${tr.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (tr.subItems) {
+        bodyHtml += `
+          <div>
+            <div style="font-family:var(--font-mono); font-size:11px; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">${t("subObjectives")}</div>
+            <div class="sub-check-list">
+              ${tr.subItems.map((label, idx) => {
+                const key = `${tr.id}:${idx}`;
+                const sDone = !!state.subChecked[key];
+                return `
+                  <label class="sub-check-item ${sDone ? 'checked' : ''}">
+                    <input type="checkbox" data-subkey="${key}" ${sDone ? 'checked' : ''} />
+                    <span>${label}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tr.id !== "vice-got-a-price") {
+        bodyHtml += `
+          <button class="btn-primary ${checked ? 'teal' : ''}" id="sheetToggleBtn" style="width:100%;">
+            ${checked ? t("markedComplete") : t("markComplete")}
+          </button>
+        `;
+      }
+
+      const sheetBody = document.getElementById("sheetBody");
+      sheetBody.innerHTML = bodyHtml;
+
+      sheetBody.querySelectorAll("[data-subkey]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const key = inp.dataset.subkey;
+          if (inp.checked) state.subChecked[key] = true;
+          else delete state.subChecked[key];
+          inp.closest(".sub-check-item").classList.toggle("checked", inp.checked);
+          saveState();
+        });
+      });
+
+      const toggleBtn = document.getElementById("sheetToggleBtn");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          if (state.checked[tr.id]) delete state.checked[tr.id];
+          else state.checked[tr.id] = true;
+          syncPlatinum();
+          syncChecklistFromTrophies();
+          saveState();
+          updateHeaderStats();
+          renderRoadmap();
+          renderTrophies();
+          renderChecklist();
+          closeAllSheets();
+        });
+      }
+
+      backdrop.classList.add("open");
+      detailSheet.classList.add("open");
+    }
+
+    /* =====================================================================
+       NAVIGATION & EVENTS
+       ===================================================================== */
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`view-${tab}`).classList.add("active");
+      document.querySelectorAll(".nav-btn, .desk-tab").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn, .desk-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("footerSupportLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      switchTab("support");
+    });
+
+    // Language Switcher
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        saveState();
+        applyLanguage();
+      });
+    });
+
+    // Search
+    const searchInput = document.getElementById("trophySearch");
+    const searchClear = document.getElementById("searchClear");
+    searchInput.addEventListener("input", () => {
+      searchClear.style.display = searchInput.value ? "block" : "none";
+      renderTrophies();
+    });
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchClear.style.display = "none";
+      renderTrophies();
+    });
+
+    // Filter Chips
+    document.querySelectorAll("#filterChips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        state.filter = chip.dataset.filter;
+        saveState();
+        document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c === chip));
+        renderTrophies();
+      });
+    });
+
+    // Sheets
+    document.getElementById("closeSheetBtn").addEventListener("click", closeAllSheets);
+    document.getElementById("closeSettingsBtn").addEventListener("click", closeAllSheets);
+    backdrop.addEventListener("click", closeAllSheets);
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      document.getElementById("resetConfirmBox").style.display = "none";
+      backdrop.classList.add("open");
+      settingsSheet.classList.add("open");
+    });
+
+    // Donate Config Hydration
+    document.getElementById("pixKeyDisplay").textContent = CONFIG.PIX_KEY;
+
+    document.getElementById("copyPixBtn").addEventListener("click", () => {
+      const ta = document.createElement("textarea");
+      ta.value = CONFIG.PIX_KEY;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(t("copied"));
+    });
+
+    // Export / Import / Reset
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "gta6-platinum-progress.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(t("savedExport"));
+    });
+
+    document.getElementById("importInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = {
+            ...defaultState,
+            ...parsed,
+            checked: parsed.checked || {},
+            subChecked: parsed.subChecked || {},
+            counters: parsed.counters || {}
+          };
+          syncPlatinum();
+          syncChecklistFromTrophies();
+          saveState();
+          updateHeaderStats();
+          applyLanguage();
+          closeAllSheets();
+          showToast(t("savedImport"));
+        } catch (err) {
+          showToast(t("invalidJson"));
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("resetConfirmBox").style.display = "block";
+    });
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      document.getElementById("resetConfirmBox").style.display = "none";
+    });
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      state.checked = {};
+      state.subChecked = {};
+      state.counters = {};
+      saveState();
+      updateHeaderStats();
+      renderRoadmap();
+      renderTrophies();
+      renderChecklist();
+      closeAllSheets();
+      showToast(t("resetDone"));
+    });
+
+    /* =====================================================================
+       INIT
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      syncPlatinum();
+      syncChecklistFromTrophies();
+      updateHeaderStats();
+      document.querySelectorAll("#filterChips .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.filter === state.filter);
+      });
+      switchTab(state.activeTab || "roadmap");
+      applyLanguage();
+    });
+  </script>
+</body>
+</html>
